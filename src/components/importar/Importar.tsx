@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Avatar } from '@/components/ui/Avatar';
 import { ConectandoBanco } from '@/components/cuentas/ConectandoBanco';
-import { EscenaConexion, MOVIMIENTOS_DEMO, type MovimientoDemo } from '@/components/landing/EscenaConexion';
+import { EscenaConexion, type MovimientoDemo } from '@/components/landing/EscenaConexion';
 import { aplicarDiasDePago } from '@/app/app/acciones';
 
 type CuentaOpcion = { id: string; nombre: string; banco: string; tipo: string; ultimos4: string | null };
@@ -412,7 +412,7 @@ export function Importar({ cuentas, pendientes, bancoSugerido }: { cuentas: Cuen
       {aviso && <p className="flex items-center gap-2 rounded-input bg-warning-soft px-3.5 py-2.5 text-[12.5px] font-semibold text-fg dark:bg-surface-2"><AlertCircle size={16} className="text-warning" /> {aviso}</p>}
 
       {leyendo && (
-        <section className="rounded-card-xl bg-ink p-5 text-white animate-rise md:p-7" data-testid="escena-conexion">
+        <section className="overflow-hidden rounded-card-xl bg-ink p-5 text-white animate-rise md:p-7" data-testid="escena-conexion">
           <div className="mb-4 text-center">
             <div className="font-display text-[18px] font-bold tracking-[-0.3px]">Leyendo tu estado de cuenta{bancoLeyendo?.dominio ? ` de ${bancoLeyendo.nombre}` : ''}</div>
             <div className="text-[12.5px] text-white/60">
@@ -420,7 +420,7 @@ export function Importar({ cuentas, pendientes, bancoSugerido }: { cuentas: Cuen
               {leyendo.estado === 'leyendo' && leyendo.inicio && (() => { const eta = estimarSegundos(leyendo.tamano); const seg = Math.round((Date.now() - leyendo.inicio) / 1000); return <span className="text-white/45">{seg > eta ? ' · casi listo' : ` · suele tardar ~${eta} s`}</span>; })()}
             </div>
           </div>
-          <EscenaConexion banco={bancoLeyendo?.dominio ? { nombre: bancoLeyendo.nombre, dominio: bancoLeyendo.dominio } : null} movimientos={enVivo.length ? enVivo : MOVIMIENTOS_DEMO} ritmo={700} activa textoVacio="Leyendo…" />
+          <EscenaConexion banco={bancoLeyendo?.dominio ? { nombre: bancoLeyendo.nombre, dominio: bancoLeyendo.dominio } : null} movimientos={enVivo} ritmo={700} activa textoVacio="Tus movimientos aparecen aquí en cuanto los leamos." />
         </section>
       )}
 
