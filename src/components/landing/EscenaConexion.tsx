@@ -68,7 +68,7 @@ export function EscenaConexion({ banco = null, movimientos = MOVIMIENTOS_DEMO, r
   return (
     <div className={cn('grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]', className)}>
       {/* Órbita */}
-      <div className="relative mx-auto aspect-square w-full max-w-[380px]">
+      <div className="relative mx-auto aspect-square w-full max-w-[380px] overflow-hidden">
         <span className={cn('absolute inset-[12%] rounded-full border', oscuro ? 'border-white/10' : 'border-edge')} aria-hidden />
         <span className={cn('absolute inset-[30%] rounded-full border', oscuro ? 'border-white/10' : 'border-edge')} aria-hidden />
         {activa && (
@@ -83,7 +83,7 @@ export function EscenaConexion({ banco = null, movimientos = MOVIMIENTOS_DEMO, r
         <div className={cn('absolute inset-0', activa && 'animate-orbita')} style={{ animationDuration: '28s' }} aria-hidden>
           {(banco ? [{ nombre: 'MoneyMaker', dominio: '' }, ...BANCOS_ORBITA.slice(0, 5)] : BANCOS_ORBITA).map((b, i, arr) => {
             const ang = (i / arr.length) * Math.PI * 2 - Math.PI / 2;
-            const r = 44;
+            const r = 42; // con overflow-hidden: el giro del contenedor ya no ensancha la página en el teléfono
             const x = 50 + Math.cos(ang) * r;
             const y = 50 + Math.sin(ang) * r;
             return (
